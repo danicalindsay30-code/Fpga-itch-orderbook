@@ -29,9 +29,7 @@ class Order:
     
 
 
-order_1 = Order(101,"B",10100,50)
-order_2 = Order(102,"B",10900,130)
-order_3 = Order(103,"S",10000,80)
+
 
 order_1.reduce_shares(100)
 print(order_1)
