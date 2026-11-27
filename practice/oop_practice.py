@@ -1,20 +1,34 @@
 #python object-oriented programming 
 class Employee:
-    pass
+    #class variable
+    num_of_emps = 0
+    raise_amount = 1.04
+
+    def __init__(self,first, last, pay):#set for each instance of the employee we create 
+        #this runs everytime we instantiate/ initialise something 
+        #all attributes of the class
+        self.first = first
+        self.last = last
+        self.pay = pay
+        self.email = first + "." + last + "@company.com"
+        Employee.num_of_emps +=1
+
+    #Ccreate a method 
+    def fullname(self):
+        return f"{self.first} {self.last}" 
+    def apply_raise(self):
+        self.pay = int(self.pay * self.raise_amount )
+
+    @classmethod
+    def set_raise_amt(cls,amount):
+
 #class is a blueprint for creating instances
 
-emp_1 = Employee()
-emp_2 = Employee()
+emp_1 = Employee("Danica","Lindsay",50000)
+emp_2 = Employee("Test", "User",60000)
 
-emp_1.first = "Danica"
-emp_1.last = "Lindsay"
-emp_1.email = "Danica.lindsay@company.com"
-emp_1.pay = 50000
 
-emp_2.first = "Test"
-emp_2.last = "User"
-emp_2.email = "Test.User@company.com"
-emp_2.pay = 60000
 
-print(emp_1.email)
-print(emp_2.email)
+
+
+
