@@ -18,16 +18,25 @@ class OrderBook:
 
 
     def get_order(self,order_id):
-        return self.orders[order_id]
+        if order_id in self.orders:
+            return self.orders[order_id]
+        else:
+            print("Error: This order ID is not recognised ")
 
     def remove_order(self,order_id):
-        OrderBook.orders.pop(order_id)
+        if order_id in self.orders:
+            self.orders.pop(order_id)
+        else:
+            print("Error: This order ID is not recognised ")
 
     def reduce_order(self,order_id, n ):
-        if self.orders[order_id].shares > n:
-            self.orders[order_id].shares = self.orders[order_id].shares - n
-        else:
-            print("Error: Cannot reduce by more shares than the order contains.")
+        if order_id in self.orders:
+            if self.orders[order_id].shares >= n :
+                self.orders[order_id].shares = self.orders[order_id].shares - n
+            else:
+                print("Error: Cannot reduce by more shares than the order contains.")
+        else: 
+            print("Error: This order ID is not recognised ")
 
     def get_order_count(self):
         return len(self.orders.keys())
@@ -54,9 +63,19 @@ class Order:
     def get_value(self):
         return self.shares * self.price
 
-order_1 = Order(101,"B",10100,50)
-order_2 = Order(102,"B",10900,130)
-order_3 = Order(103,"S",10000,80)
 
-print(order_1)
+
+order_list = [Order(101,"B",10100,50),Order(102,"B",10900,130),Order(103,"S",10000,80),
+              Order(104, "B",8700,295),Order(105,"S",80110,40)]
+
+
+Itch_OB = OrderBook()
+for order in order_list:
+    Itch_OB.add_order(order)
+
+print(Itch_OB.get_order(103))
+Itch_OB.reduce_order(102,10)
+print(Itch_OB.get_order(102))
+Itch_OB.remove_order(103)
+print(Itch_OB)
 
