@@ -18,14 +18,8 @@ class Employee:
         return f"{self.first} {self.last}" 
     def apply_raise(self):
         self.pay = int(self.pay * self.raise_amount )
-
-    @classmethod
-    def set_raise_amt(cls,amount):
-
-#class is a blueprint for creating instances
-
-emp_1 = Employee("Danica","Lindsay",50000)
-emp_2 = Employee("Test", "User",60000)
+    emp_1 = Employee("Danica","Lindsay",50000)
+    emp_2 = Employee("Test", "User",60000)
 
 
 
