@@ -21,13 +21,16 @@ for instrument in orders:
 
 shares_by_price = {}
 
+price = 0
+shares = 0 
+
 for instrument in orders:
     price = orders[instrument]["price"]
-    shares = orders[instrument]["shares"]
+    share = orders[instrument]["shares"]
 
-    if price in shares_by_price:
-        shares_by_price[price] += shares
+    if price not in shares_by_price:
+        shares_by_price[price] = share
     else:
-        shares_by_price[price] = shares
+        shares_by_price[price]+= share
 
 print(shares_by_price)
