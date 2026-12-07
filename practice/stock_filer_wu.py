@@ -1,24 +1,24 @@
-# rec = bytes.fromhex("42 002A 414E4E202020")
+rec = bytes.fromhex("42 002A 414E4E202020")
 
-# name = rec[3:9]
-# print(name)
-# name = name.decode("ascii")
-# print(name)
-# name = name.rstrip()
-# print(name)
-# directory = [(7, "ANN"), (12, "BOB"), (3, "CAT")]
-# stock = {}
-# for i in directory:
-#     stock[i[1]] = i[0]
+name = rec[3:9]
+print(name)
+name = name.decode("ascii")
+print(name)
+name = name.rstrip()
+print(name)
+directory = [(7, "ANN"), (12, "BOB"), (3, "CAT")]
+stock = {}
+for i in directory:
+    stock[i[1]] = i[0]
 
-# print(stock)
-# id_set = set()
-# for key in stock:
-#     id_set.add(stock[key])
+print(stock)
+id_set = set()
+for key in stock:
+    id_set.add(stock[key])
 
-# print(id_set)
-# #sets are unchangeable and unorderable and doo not allow duplicates which is good
-# #for storing stock tracking numbers that need to be accessed at the starto fthe day and unchanged 
+print(id_set)
+#sets are unchangeable and unorderable and doo not allow duplicates which is good
+#for storing stock tracking numbers that need to be accessed at the starto fthe day and unchanged 
 
 
 stream = [("N", 7, "ANN"), ("N", 12, "BOB"), ("M", 7, "hi"), ("M", 12, "yo"),
