@@ -37,3 +37,20 @@ rejected because independent implentations provide greater verification confiden
 - Which stocks? Not sure.
 - Python and RTL both multi-stock, or Python only?
 - Neural network: one model per stock, or one shared model? (Goal 2)
+
+## DOO10 - Reader is a genrator function 
+**why** Remembers nothing in between messages
+**alternatives rejected** A class with methods 
+
+## D0011 - End marker optional 
+
+**why** The spec said file ends with 00 00; but the real sample file 
+ends with S/C and no marker hence added optional end marker as a varible to file checker function 
+**Alternatives rejected** Just accept end at system message but could falsely pass
+other sample days
+
+## D0012 - Repeated R messages Handling
+**why** Repeated R message is okay as long as they have the same ticker
+
+## D0013 - Stock selection 
+**why** stock selection will be based on full day message counts, to determine the usage fo stocks and the impacts of which ones for the regression model 

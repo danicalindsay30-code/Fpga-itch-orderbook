@@ -1,7 +1,7 @@
 import gzip
 
 
-def reader( binaryFilePath):
+def reader( binaryFilePath,require_end_marker = True):
 
     """FUNCTION: turns the file into a stream of individual messages
        INPUT: path to a .gz BinaryFile 
@@ -10,8 +10,11 @@ def reader( binaryFilePath):
     with gzip.open(binaryFilePath,'rb') as f:
         while True:
             length_prefix = f.read(2)
+
             if length_prefix == b"":
-                raise ValueError("File ended without end marker")
+                if require_end_marker:
+                    raise ValueError("File ended without end marker")
+                return
             
             if len(length_prefix) == 1:
                 raise ValueError("Truncated error")

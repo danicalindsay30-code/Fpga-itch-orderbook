@@ -1,0 +1,27 @@
+--- Processing Summary ---
+Total messages: 423,285,709
+Stocks found: 8,915
+Repeat R messages: 1
+First timestamp: 03:02:33.404452051
+Last timestamp: 20:05:00.000039817
+Processing time: 452.690 seconds
+
+--- Message Type Counts ---
+A: 184,735,355
+C: 139,474
+D: 180,285,101
+E: 8,415,610
+F: 1,875,350
+H: 8,921
+I: 4,025,192
+J: 5
+K: 2
+L: 216,802
+P: 1,779,727
+Q: 17,835
+R: 8,916
+S: 6
+U: 36,777,372
+V: 1
+X: 4,990,972
+Y: 9,068
