@@ -3,7 +3,9 @@ import gzip
 
 def reader( binaryFilePath):
 
-    "function: turns the file into a stream of individual messages"
+    """FUNCTION: turns the file into a stream of individual messages
+       INPUT: path to a .gz BinaryFile 
+       OUTPUT: one message's bytes at a time"""
   
     with gzip.open(binaryFilePath,'rb') as f:
         while True:
@@ -12,13 +14,13 @@ def reader( binaryFilePath):
                 raise ValueError("File ended without end marker")
             
             if len(length_prefix) == 1:
-                raise ValueError("File ended in the middle of prefix")
+                raise ValueError("Truncated error")
 
             N = int.from_bytes(length_prefix,"big")
             
             if  N>0:
-                message = f.read(int.from_bytes(length_prefix,"big"))
-                if len(message) != int.from_bytes(length_prefix,"big"):
+                message = f.read(N)
+                if len(message) != N:
                     raise ValueError("Message not fetched correctly")
                 else:
                     yield message
