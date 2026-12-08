@@ -54,3 +54,19 @@ other sample days
 
 ## D0013 - Stock selection 
 **why** stock selection will be based on full day message counts, to determine the usage fo stocks and the impacts of which ones for the regression model 
+
+## D0014 - Stock selection for the order-Book Dataset(8 Dec 2026)
+**Decided** Track three stocks in the python Golden model: QQQ, AMD and FANG
+- QQQ - selected as ETF provides comparison with an individual company's order flow
+- AMD - selected as a high activity individual stock
+- FANG -selected  to enable direct comparison with LOBIN paper
+
+**Why** The three provide different evaluation purposes. an ETF, a high activity individual company, and a stock used in an existing FPGA/ in-network limit order book study. 
+
+**Alternatives Rejected**  Tracking one stock in python wasnt chosen as it limits the ability to invesitigate differences in order-flow behaviour
+
+## D0015 decison on # of stocks in RTL 
+
+## D0016 Repeated R for requested stock
+**Decided** if stock locate ID matches the original, accept it and yield the message,
+if stock locate ID differ, raise error, do not overwrite the original stock locate id 
