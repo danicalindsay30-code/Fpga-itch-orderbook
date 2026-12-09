@@ -24,7 +24,25 @@ class AddOrder(ITCHEvent):
         print(self.price)
 
 add = AddOrder(100,5,1000,12345,"B",200,"AMD","1500000")
-print(add.stock_locate)
+
 # a class provides a blueprints for the objects 
 #an instance is an individual object created from a class
 #self parameter refers to the current object of a class
+
+#dataclasses are  a spreial type of python class that automatically generates some standard methods for you
+from dataclasses import dataclass
+
+@dataclass
+class ITCHEvent:
+    stock_locate:int 
+    tracking_number:int
+    timestamp:int 
+    ##python automatically generates an __Init__ method for you 
+
+@dataclass
+class ADDOrder(ITCHEvent):
+    order_ref: int
+    side:str
+    shares:int
+    stock:str
+    price:int 
