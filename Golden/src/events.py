@@ -33,11 +33,40 @@ class AddOrder(ITCHEvent):
 
 
 @dataclass
-class AddOrderWithMPID(ITCHEvent, AddOrder):
+class AddOrder_MPID(ITCHEvent, AddOrder):
     attribution: str
+
+    @classmethod
+    def from_bytes(cls, msg):
+        attribution = chr(msg[36:40])
 
 @dataclass
 class OrderExecuted(ITCHEvent):
     order_ref: int
     executed_shares: int
     matched_num: int
+
+    @classmethod 
+    def from_bytes(cls, msg):
+        order_ref = int.from_bytes(msg[11:19])
+        executed_shares = int.from_bytes(msg[19:23])
+        matched_num =  int.from_bytes(msg[23:31])
+
+@dataclass
+class OrderEcexuted_Price(ITCHEvent,OrderExecuted ):
+    printable: str
+
+    @classmethod 
+    def from_bytes(cls,msg):
+        printable = chr(msg[31:32])
+
+
+@dataclass
+class OrderCancel(ITCHEvent):
+    order_ref: int
+    cancelled_shares: int
+
+    @classmethod
+    def from_bytes(cls,msg):
+        order_ref = int.from_bytes(msg[11:19])
+        cancelled_shares = int.from_bytes(msg[19:23])
