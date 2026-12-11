@@ -70,3 +70,39 @@ class OrderCancel(ITCHEvent):
     def from_bytes(cls,msg):
         order_ref = int.from_bytes(msg[11:19])
         cancelled_shares = int.from_bytes(msg[19:23])
+
+@dataclass
+class OrderDelete(ITCHEvent):
+    order_ref: int
+
+    @classmethod
+    def from_bytes(cls, msg):
+        order_ref = int.from_bytes(msg[11:19])
+
+@dataclass
+class OrderReplace(ITCHEvent):
+    order_ref : int
+    new_ref: int
+    shares: int
+    price: int
+
+    @classmethod
+    def from_bytes(cls, msg):
+        order_ref = int.from_bytes(msg[11:19])
+        new_ref = int.from_bytes(msg[19:27])
+        shares = int.from_bytes(msg[27:31])
+        price = int.from_bytes(msg[31:35])
+
+@dataclass
+class SystemEvent(ITCHEvent):
+    event_code: int
+
+    @classmethod
+    def from_bytes(cls,msg):
+        event_code = int.from_bytes(msg[11:12])
+
+@dataclass
+class StockDirectory(ITCHEvent):
+    
+
+

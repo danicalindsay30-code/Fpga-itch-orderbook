@@ -70,3 +70,8 @@ other sample days
 ## D0016 Repeated R for requested stock
 **Decided** if stock locate ID matches the original, accept it and yield the message,
 if stock locate ID differ, raise error, do not overwrite the original stock locate id 
+
+## D0017 
+**why** the decoder handles R,S,A,F,E,C,X,D,U; every other type is counted and skipped 
+none of the other change the visible book; keepuing scope tight before the interim
+**revisit** H (halts) and I/P (possible features) when building the goal 2 dataset.
