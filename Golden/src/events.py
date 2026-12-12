@@ -1,44 +1,67 @@
+
 from dataclasses import dataclass
+
 
 @dataclass
 class ITCHEvent:
-    stock_locate: int 
+    stock_locate: int
     tracking_number: int
     timestamp: int
 
-    def displpay_header(self):
+    def display_header(self):
         return f"stock locate: {self.stock_locate}, tracking_number: {self.tracking_number}, timestamp: {self.timestamp}"
 
     @classmethod
-    def from_bytes(cls,msg):
-        stock_locate = int.from_bytes(msg[1:3],"big")
-        tracking_number =  int.from_bytes(msg[3:5],"big")
-        timestamp = int.from_bytes(msg[5:11],"big")
+    def parse_header(cls, msg):
+        stock_locate = int.from_bytes(msg[1:3], "big")
+        tracking_number = int.from_bytes(msg[3:5], "big")
+        timestamp = int.from_bytes(msg[5:11], "big")
+
+        return stock_locate, tracking_number, timestamp
+
+    @classmethod
+    def from_bytes(cls, msg):
+        return cls(*cls.parse_header(msg))
+
 
 @dataclass
 class AddOrder(ITCHEvent):
-    order_ref : int 
-    side : str
+    order_ref: int
+    side: str
     shares: int
-    stock : int
+    stock: str
     price: int
 
     @classmethod
     def from_bytes(cls, msg):
-        order_ref = int.from_bytes(msg[11:19])
-        side = chr(msg[19:20])
-        shares = int.from_bytes(msg[20:24])
-        stock = int.from_bytes(msg[24:32])
-        price = int.from_bytes(msg[32:36])
+        header = cls.parse_header(msg)
+
+        order_ref = int.from_bytes(msg[11:19], "big")
+        side = chr(msg[19])
+        shares = int.from_bytes(msg[20:24], "big")
+        stock = msg[24:32].decode("ascii").rstrip()
+        price = int.from_bytes(msg[32:36], "big")
+
+        return cls(*header, order_ref, side, shares, stock, price)
 
 
 @dataclass
-class AddOrder_MPID(ITCHEvent, AddOrder):
+class AddOrderMPID(AddOrder):
     attribution: str
 
     @classmethod
     def from_bytes(cls, msg):
-        attribution = chr(msg[36:40])
+        header = cls.parse_header(msg)
+
+        order_ref = int.from_bytes(msg[11:19], "big")
+        side = chr(msg[19])
+        shares = int.from_bytes(msg[20:24], "big")
+        stock = msg[24:32].decode("ascii").rstrip()
+        price = int.from_bytes(msg[32:36], "big")
+        attribution = msg[36:40].decode("ascii")
+
+        return cls(*header, order_ref, side, shares, stock, price, attribution)
+
 
 @dataclass
 class OrderExecuted(ITCHEvent):
@@ -46,19 +69,34 @@ class OrderExecuted(ITCHEvent):
     executed_shares: int
     matched_num: int
 
-    @classmethod 
+    @classmethod
     def from_bytes(cls, msg):
-        order_ref = int.from_bytes(msg[11:19])
-        executed_shares = int.from_bytes(msg[19:23])
-        matched_num =  int.from_bytes(msg[23:31])
+        header = cls.parse_header(msg)
+
+        order_ref = int.from_bytes(msg[11:19], "big")
+        executed_shares = int.from_bytes(msg[19:23], "big")
+        matched_num = int.from_bytes(msg[23:31], "big")
+
+        return cls(*header, order_ref, executed_shares, matched_num)
+
 
 @dataclass
-class OrderEcexuted_Price(ITCHEvent,OrderExecuted ):
+class OrderExecutedPrice(OrderExecuted):
     printable: str
+    execution_price: int
 
-    @classmethod 
-    def from_bytes(cls,msg):
-        printable = chr(msg[31:32])
+    @classmethod
+    def from_bytes(cls, msg):
+        header = cls.parse_header(msg)
+
+        order_ref = int.from_bytes(msg[11:19], "big")
+        executed_shares = int.from_bytes(msg[19:23], "big")
+        matched_num = int.from_bytes(msg[23:31], "big")
+        printable = chr(msg[31])
+        execution_price = int.from_bytes(msg[32:36], "big")
+
+        return cls(*header, order_ref, executed_shares,
+                   matched_num, printable, execution_price)
 
 
 @dataclass
@@ -67,9 +105,14 @@ class OrderCancel(ITCHEvent):
     cancelled_shares: int
 
     @classmethod
-    def from_bytes(cls,msg):
-        order_ref = int.from_bytes(msg[11:19])
-        cancelled_shares = int.from_bytes(msg[19:23])
+    def from_bytes(cls, msg):
+        header = cls.parse_header(msg)
+
+        order_ref = int.from_bytes(msg[11:19], "big")
+        cancelled_shares = int.from_bytes(msg[19:23], "big")
+
+        return cls(*header, order_ref, cancelled_shares)
+
 
 @dataclass
 class OrderDelete(ITCHEvent):
@@ -77,32 +120,53 @@ class OrderDelete(ITCHEvent):
 
     @classmethod
     def from_bytes(cls, msg):
-        order_ref = int.from_bytes(msg[11:19])
+        header = cls.parse_header(msg)
+
+        order_ref = int.from_bytes(msg[11:19], "big")
+
+        return cls(*header, order_ref)
+
 
 @dataclass
 class OrderReplace(ITCHEvent):
-    order_ref : int
+    order_ref: int
     new_ref: int
     shares: int
     price: int
 
     @classmethod
     def from_bytes(cls, msg):
-        order_ref = int.from_bytes(msg[11:19])
-        new_ref = int.from_bytes(msg[19:27])
-        shares = int.from_bytes(msg[27:31])
-        price = int.from_bytes(msg[31:35])
+        header = cls.parse_header(msg)
+
+        order_ref = int.from_bytes(msg[11:19], "big")
+        new_ref = int.from_bytes(msg[19:27], "big")
+        shares = int.from_bytes(msg[27:31], "big")
+        price = int.from_bytes(msg[31:35], "big")
+
+        return cls(*header, order_ref, new_ref, shares, price)
+
 
 @dataclass
 class SystemEvent(ITCHEvent):
-    event_code: int
+    event_code: str
 
     @classmethod
-    def from_bytes(cls,msg):
-        event_code = int.from_bytes(msg[11:12])
+    def from_bytes(cls, msg):
+        header = cls.parse_header(msg)
+
+        event_code = chr(msg[11])
+
+        return cls(*header, event_code)
+
 
 @dataclass
 class StockDirectory(ITCHEvent):
-    
+    stock_ticker: str
 
+    @classmethod
+    def from_bytes(cls, msg):
+        header = cls.parse_header(msg)
 
+        stock_ticker = msg[11:19].decode("ascii").rstrip()
+
+        return cls(*header, stock_ticker)

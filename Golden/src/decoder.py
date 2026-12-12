@@ -1,14 +1,24 @@
-from dataclasses import dataclass
+import events 
 
-@dataclass
-class ITCHEvent:
-    ## same 11 byte header in all messages assigned as attributes
-    stock_locate : int
-    tracking_number: int 
-    timestamp: int
+def decoder(msg):
 
-    @classmethod
-    def decode_header(cls,msg):
-        stock_locate = int.from_bytes(msg[1:3],"big")
-        tracking_number = int.from_bytes(msg[3:5],"big")
-        timestamp = int.from_bytes(msg[5:11],"big")
+    event_classes = {
+    "A": events.AddOrder,
+    "F": events.AddOrderMPID,
+    "E": events.OrderExecuted,
+    "C": events.OrderExecutedPrice,
+    "X": events.OrderCancel,
+    "D": events.OrderDelete,
+    "U": events.OrderReplace,
+    "S": events.SystemEvent,
+    "R": events.StockDirectory
+}
+
+    msg_type = chr(msg[0])
+
+    if msg_type in event_classes:
+        event = event_classes[msg_type].from_bytes(msg)
+        return event
+    else 
+
+
