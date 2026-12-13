@@ -1,5 +1,5 @@
 
-import events
+import src.events as events
 
 EVENT_CLASSES = {
     "A": events.AddOrder,
@@ -29,8 +29,12 @@ EVENTS_SKIP = {"P", "H", "I", "L", "Y", "Q", "B", "V","j", "K"}
 
 
 def decoder(msg, message_number=None):
+    """Purpose: "Turns message bytes into a named event
+       Input: BYtes of one message, position of message in the file 
+       output: An event object with the fields from the spec"""
 
     msg_type = chr(msg[0])
+    timestamp = int.from_bytes(msg[5:11],"big")
 
     
 
@@ -43,10 +47,9 @@ def decoder(msg, message_number=None):
             context = []
             if message_number is not None:
                 context.append(f"message #{message_number}")
-            if timestamp is not None:
                 context.append(f"timestamp={timestamp}")
             
-                location = f" ({', '.join(context)})" if context else ""
+            location = f" ({', '.join(context)})" if context else ""
             raise ValueError(
                 f"Invalid message length for type {msg_type!r}: "
                 f"expected {expected_len} bytes, got {actual_len} bytes"
