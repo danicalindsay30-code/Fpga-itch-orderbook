@@ -1,8 +1,7 @@
-import events 
 
-def decoder(msg):
+import events
 
-    event_classes = {
+EVENT_CLASSES = {
     "A": events.AddOrder,
     "F": events.AddOrderMPID,
     "E": events.OrderExecuted,
@@ -14,11 +13,60 @@ def decoder(msg):
     "R": events.StockDirectory
 }
 
+EVENTS_LEN = {
+    "A": 36,
+    "F": 40,
+    "E": 31,
+    "C": 36,
+    "X": 23,
+    "D": 19,
+    "U": 35,
+    "S": 12,
+    "R": 39
+}
+
+EVENTS_SKIP = {"P", "H", "I", "L", "Y", "Q", "B", "V","j", "K"}
+
+
+def decoder(msg, message_number=None):
+
     msg_type = chr(msg[0])
 
-    if msg_type in event_classes:
-        event = event_classes[msg_type].from_bytes(msg)
-        return event
-    else 
+    
 
+    if msg_type in EVENT_CLASSES:
 
+        expected_len = EVENTS_LEN[msg_type]
+        actual_len = len(msg)
+
+        if actual_len != expected_len:
+            context = []
+            if message_number is not None:
+                context.append(f"message #{message_number}")
+            if timestamp is not None:
+                context.append(f"timestamp={timestamp}")
+            
+                location = f" ({', '.join(context)})" if context else ""
+            raise ValueError(
+                f"Invalid message length for type {msg_type!r}: "
+                f"expected {expected_len} bytes, got {actual_len} bytes"
+                f"{location}"
+            )
+
+        return EVENT_CLASSES[msg_type].from_bytes(msg)
+
+    elif msg_type in EVENTS_SKIP:
+        return None
+
+    else:
+        context = []
+        if message_number is not None:
+            context.append(f"message #{message_number}")
+        if timestamp is not None:
+            context.append(f"timestamp={timestamp}")
+    
+            location = f" ({', '.join(context)})" if context else ""
+        raise ValueError(
+            f"Unrecognised message type: {msg_type!r} "
+            f"(raw byte: 0x{msg[0]:02X}){location}"
+        )
