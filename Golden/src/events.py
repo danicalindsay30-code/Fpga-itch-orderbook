@@ -1,5 +1,6 @@
 
 from dataclasses import dataclass
+from dataclasses import astuple
 
 
 @dataclass
@@ -170,3 +171,11 @@ class StockDirectory(ITCHEvent):
         stock_ticker = msg[11:19].decode("ascii").rstrip()
 
         return cls(*header, stock_ticker)
+
+test = AddOrder.from_bytes(bytes.fromhex("41 00 0D 00 00 1F 1A CE D9 F0 00 00 00 00 00 00 00 00 65 42 00 00 00 64 41 41 50 4C 20 20 20 20 00 01 86 A0"))
+
+check = (13, 0,34200000000000,101,"B",100,"AAPL",100000)
+if astuple(test) == check:
+    print("yes")
+else:
+    print("no ")
