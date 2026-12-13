@@ -25,7 +25,7 @@ EVENTS_LEN = {
     "R": 39
 }
 
-EVENTS_SKIP = {"P", "H", "I", "L", "Y", "Q", "B", "V","j", "K"}
+EVENTS_SKIP = {"P", "H", "I", "L", "Y", "Q", "B", "V","J", "K"}
 
 
 def decoder(msg, message_number=None):
@@ -67,8 +67,7 @@ def decoder(msg, message_number=None):
             context.append(f"message #{message_number}")
         if timestamp is not None:
             context.append(f"timestamp={timestamp}")
-    
-            location = f" ({', '.join(context)})" if context else ""
+        location = f" ({', '.join(context)})" if context else ""
         raise ValueError(
             f"Unrecognised message type: {msg_type!r} "
             f"(raw byte: 0x{msg[0]:02X}){location}"

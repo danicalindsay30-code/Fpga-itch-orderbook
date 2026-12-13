@@ -32,7 +32,7 @@ def test_normal_filtering():
         make_message("X", 100),
     ]
 
-    result = list(stock_filter(messages, "AMD"))
+    result = list(stock_filter(messages, {"AMD"}))
 
     expected = [
         messages[0],  # AMD R message
@@ -53,8 +53,8 @@ def test_stock_not_found():
         make_message("A", 200),
     ]
 
-    with pytest.raises(ValueError, match="Requested stock locate never found"):
-        list(stock_filter(messages, "AMD"))
+    with pytest.raises(ValueError, match ="Requested stocks never found"):
+        list(stock_filter(messages, {"AMD"}))
 
 
 
@@ -66,7 +66,7 @@ def test_conflicting_stock_locate():
     ]
 
     with pytest.raises(ValueError, match="Conflicting stock locate ID"):
-        list(stock_filter(messages, "AMD"))
+        list(stock_filter(messages, {"AMD"}))
 
 
 
@@ -78,7 +78,7 @@ def test_repeated_stock_locate():
         make_message("A", 100),
     ]
 
-    result = list(stock_filter(messages, "AMD"))
+    result = list(stock_filter(messages, {"AMD"}))
 
     assert result == messages
 
@@ -94,7 +94,7 @@ def test_system_messages():
         make_message("S"),
     ]
 
-    result = list(stock_filter(messages, "AMD"))
+    result = list(stock_filter(messages, {"AMD"}))
 
     expected = [
         messages[0],
