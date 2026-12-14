@@ -42,21 +42,23 @@ def stock_filter(messages, requested_stocks):
 
                 yield msg
 
-        elif msg_typ == "S" and msg[11] == "S":
+        else:
+            if msg_typ == "S" and chr(msg[11]) == "S":
 
-            # stock directory section has finished
-            if seen_stock_directory and not directory_checked:
+                # stock directory section has finished
+                if seen_stock_directory and not directory_checked:
 
-                missing = requested_stocks - requested_stock_locates.keys()
+                    missing = requested_stocks - requested_stock_locates.keys()
 
-                if missing:
-                    raise ValueError(
-                        f"Requested stocks never found: {sorted(missing)}"
-                    )
+                    if missing:
+                        raise ValueError(
+                            f"Requested stocks never found: {sorted(missing)}"
+                        )
 
-                directory_checked = True
+                    directory_checked = True
+                yield msg
 
-            if msg_typ == "S":
+            elif msg_typ == "S":
                 yield msg
 
             elif stock_locate in requested_locate_set:

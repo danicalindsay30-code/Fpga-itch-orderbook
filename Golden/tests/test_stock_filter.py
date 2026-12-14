@@ -30,27 +30,31 @@ def test_interleaved_directory_stock_found():
     messages = [
         make_message("R", ticker="AAPL"),
         make_message("H"),
-        make_message("R", ticker="AMD"),
+        make_message("R", stock_locate=2, ticker="AMD"),
         make_message("S", event_code="S"),
         make_message("A", stock_locate=2),
     ]
 
-    result = list(stock_filter(messages, "AMD"))
+    result = list(stock_filter(messages, {"AMD"}))
 
-    assert len(result) == 1
-    assert result[0][0] == ord("A")
-    assert int.from_bytes(result[0][1:3], "big") == 2
+    expected = [
+        messages[2],  # AMD directory message
+        messages[3],  # System message (if your filter yields it)
+        messages[4],  # AMD Add Order
+    ]
 
-    def test_stock_missing():
+    assert result == expected
 
-        messages = [
-            make_message("R", ticker="AAPL"),
-            make_message("H"),
-            make_message("S", event_code="S"),
-        ]
+def test_stock_missing():
 
-        with pytest.raises(ValueError, match="never found"):
-            list(stock_filter(messages, "AMD"))
+    messages = [
+        make_message("R", ticker="AAPL"),
+        make_message("H"),
+        make_message("S", event_code="S"),
+    ]
+
+    with pytest.raises(ValueError, match="never found"):
+        list(stock_filter(messages, {"AMD"}))
 
 
 
