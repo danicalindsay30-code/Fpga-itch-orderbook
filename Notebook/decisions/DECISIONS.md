@@ -75,3 +75,27 @@ if stock locate ID differ, raise error, do not overwrite the original stock loca
 **why** the decoder handles R,S,A,F,E,C,X,D,U; every other type is counted and skipped 
 none of the other change the visible book; keepuing scope tight before the interim
 **revisit** H (halts) and I/P (possible features) when building the goal 2 dataset.
+
+## D0018 - Price-Level Structure for the Golden Model(14 Dec 2026)
+
+**Decided** Use a dictionary per side (bids and asks), mapping each price to its total shares. Update quantities on each event and remove price levels when their quantity reaches zero. Sort prices to retrieve the top N levels.
+
+**Why** Simple to implement, easy to debug and prioritises correctness over performance.
+
+**Alternatives Rejected** Recomputing totals after every message is inefficient, while maintaining an always-sorted structure adds unnecessary complexity.
+
+## D0019 - Top-N Order Book Depth (14 Dec 2026)
+
+**Decided** Track the top 10 bid and ask price levels per stock.
+
+**Why** Provides sufficient order-book depth for the neural network and aligns with the LOBIN paper for comparison.
+
+**Alternatives Rejected** 5 levels was rejected to retain more order-book depth.
+
+## D0020 - Golden Model Snapshot Output (14 Dec 2026)
+
+**Decided** Use CSV, writing one snapshot after every book-changing message for the selected stocks (QQQ, AMD and FANG). Each row records the stock ticker, message index, timestamp and top 10 bid and ask price levels with their quantities.
+
+**Why** CSV is compact, easy to inspect and loads directly into pandas for analysis and comparison against RTL outputs.
+
+**Alternatives Rejected** JSON Lines was rejected because CSV is simpler for large datasets and numerical analysis.
