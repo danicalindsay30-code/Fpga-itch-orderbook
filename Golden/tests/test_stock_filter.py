@@ -5,9 +5,14 @@ from src.stock_filter import stock_filter
 
 
 
-def make_message(msg_type, stock_locate=0, ticker=None):
+def make_message(msg_type, stock_locate=0, ticker=None, event_code="O"):
 
-    msg = bytearray(19 if msg_type == "R" else 3)
+    if msg_type == "R":
+        msg = bytearray(19)
+    elif msg_type == "S":
+        msg = bytearray(12)
+    else:
+        msg = bytearray(3)
 
     msg[0] = ord(msg_type)
     msg[1:3] = stock_locate.to_bytes(2, "big")
@@ -15,7 +20,28 @@ def make_message(msg_type, stock_locate=0, ticker=None):
     if msg_type == "R":
         msg[11:19] = ticker.ljust(8).encode("ascii")
 
+    elif msg_type == "S":
+        msg[11] = ord(event_code)
+
     return bytes(msg)
+
+def test_interleaved_directory_stock_found():
+
+    messages = [
+        make_message("R", ticker="AAPL"),
+        make_message("H"),
+        make_message("R", ticker="AMD"),
+        make_message("S", event_code="S"),
+        make_message("A", stock_locate=2),
+    ]
+
+    result = list(stock_filter(messages, "AMD"))
+
+    assert len(result) == 1
+    assert result[0][0] == ord("A")
+    assert int.from_bytes(result[0][1:3], "big") == 2
+
+
 
 
 

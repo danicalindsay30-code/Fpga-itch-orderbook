@@ -48,6 +48,15 @@
 
 ---
 
+## 3.5 S system event
+| Field           | Offset | Length | Type    | Notes                       |
+|-----------------|--------|--------|---------|-----------------------------|
+| Message Type    | 0      | 1      | Alpha   | `"S"`                       |
+| Stock Locate    | 1      | 2      | Integer | Always 0 (market-wide)      |
+| Tracking Number | 3      | 2      | Integer |                             |
+| Timestamp       | 5      | 6      | Integer | ns since midnight           |
+| Event Code      | 11     | 1      | Alpha   | O, S, Q, M, E, C            |
+
 ## 4. Stock Directory, type R (§1.2.1, pp. 5–8): only the fields I need
 | Field | Offset | Length | Type | Notes |
 |---|---|---|---|---|

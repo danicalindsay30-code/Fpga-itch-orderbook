@@ -42,7 +42,7 @@ def stock_filter(messages, requested_stocks):
 
                 yield msg
 
-        else:
+        elif msg_typ == "S" and msg[11] == "S":
 
             # stock directory section has finished
             if seen_stock_directory and not directory_checked:
