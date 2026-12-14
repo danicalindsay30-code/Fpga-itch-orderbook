@@ -6,6 +6,13 @@ class OrderBook:
         #initialise an empty dictionary 
     seen_order_ids :set =  field(default_factory = set)
         #track IDs that have already appeared during the traidng day
+    levels : dict = field(default_factory = dict)
+
+    def change_level(self,stock_locate,side, price, amount ):
+        self.levels[stock_locate][side][price] += amount 
+
+    
+
 
     def add_order(self, order):
             #check that orderID not in the current book and seen 
@@ -27,19 +34,24 @@ class OrderBook:
         else:
             raise ValueError("Error: This order ID is not recognised ")
 
-    def reduce_order(self,order_id, n ):
-        if order_id in self.orders:
-            if self.orders[order_id].shares >= n :
-                self.orders[order_id].shares = self.orders[order_id].shares - n
-            elif self.orders[order_id].shares == n:
-                self.remove_order(order_id) 
-            else:
-                raise ValueError("Error: Cannot reduce by more shares than the order contains.")
-        else: 
-            print("Error: This order ID is not recognised ")
+    def reduce_order(self, order_id, n):
 
-    def get_order_count(self):
-        return len(self.orders.keys())
+        if order_id not in self.orders:
+            raise ValueError("Order ID is not recognised.")
+
+        if n <= 0:
+            raise ValueError("Reduction must be positive.")
+
+        if n > self.orders[order_id].shares:
+            raise ValueError("Cannot reduce by more shares than the order contains.")
+
+        self.orders[order_id].shares -= n
+
+        if self.orders[order_id].shares == 0:
+            self.remove_order(order_id)
+
+        def get_order_count(self):
+            return len(self.orders.keys())
 
 @dataclass
 
