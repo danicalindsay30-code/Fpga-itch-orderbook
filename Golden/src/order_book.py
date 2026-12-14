@@ -118,5 +118,4 @@ class Order:
     price: int
     shares: int
 
-    def is_empty(self):
-        return self.shares == 0
+ 
