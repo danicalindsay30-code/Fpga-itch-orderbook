@@ -41,6 +41,17 @@ def test_interleaved_directory_stock_found():
     assert result[0][0] == ord("A")
     assert int.from_bytes(result[0][1:3], "big") == 2
 
+    def test_stock_missing():
+
+        messages = [
+            make_message("R", ticker="AAPL"),
+            make_message("H"),
+            make_message("S", event_code="S"),
+        ]
+
+        with pytest.raises(ValueError, match="never found"):
+            list(stock_filter(messages, "AMD"))
+
 
 
 
